@@ -12,6 +12,7 @@ import './index.css'
 // import NavBar from './components/Navbar.jsx'
 import ShopPage from './pages/ShopPage/ShopPage.jsx'
 
+
 createRoot(document.getElementById('root')).render(
   <StrictMode>
     {/* <App />
