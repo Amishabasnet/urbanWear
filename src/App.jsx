@@ -7,12 +7,14 @@ import Cart from "./pages/Cart/Cart";
 import Checkout from "./pages/Checkout/Checkout";
 import Footer from "./components/Footer";
 import Navbar  from "./components/Navbar";
+import Wishlist from "./pages/wishlist/Wishlist";
 
 function App(){
 
   const [cart, setCart] = useState([]);
   const [selectedProduct, setSelectedPrduct] = useState(null);
   const [currentPage, setCurrentPage] = useState("home");
+  const [wishlist, setWishlist] = useState([]);
 
   // Add product to cart
   const handleAddToCart = (newProduct) => {
@@ -74,6 +76,23 @@ function App(){
     (total, item) => total + item.quantity, 0
   );
 
+  const handleToggleWishlist = (product) => {
+    setWishlist((prev) => {
+      const exists = prev.some((item) => item.id === product.id);
+
+      if (exists) {
+        return prev.filter((item) => item.id !== product.id);
+      }
+
+      return [...prev, product];
+    })
+    
+  }
+
+  const handleRemoveFromWishlist = (id) => {
+    setWishlist((prev) => prev.filter((item) => item.id !== id));
+  }
+
   return(
 
     <div className="app">
@@ -85,18 +104,23 @@ function App(){
         <ProductDetails 
         product={selectedProduct}
         onAddToCart={handleAddToCart}
+        wishlist={wishlist}
+        onToggleWishlist={handleToggleWishlist}
         onBack = {() => setSelectedPrduct(null)}/>
         ): currentPage === "home" ? (
           <Home onNavigate={handleNavigation} />
         ) : currentPage === "shop" ? (
           <ShopPage
           onAddToCart={handleAddToCart}
+          wishlist={wishlist}
+          onToggleWishlist={handleToggleWishlist}
           onViewDetails={setSelectedPrduct}/>
         ) : currentPage === "cart" ? (
           <Cart 
           cart={cart}
           onUpdateQuantity={handleUpdateQuantity}
           onRemoveItem={handleRemoveItem}
+          onAddToWishlist={handleToggleWishlist}
           onContinueShopping={() => handleNavigation("shop")}
           onCheckout={() => handleNavigation("checkout")}/>
         ) : currentPage === "checkout" ? (
@@ -108,7 +132,18 @@ function App(){
             handleNavigation("home");
           }} 
           onBackToCart={() => handleNavigation("cart")}/>  
-        ) : null}
+        ) : currentPage === "wishlist" ? (
+          <Wishlist
+          wishlist={wishlist}
+          onRemoveFromWishlist = {handleRemoveFromWishlist}
+          onAddToCart = {(product) => {
+            setSelectedPrduct(product);
+            setCurrentPage("home");
+          }}
+          onViewDetails={setSelectedPrduct}
+          onContinueShopping={() => handleNavigation("shop")}
+        />
+  ): null }
 
         <Footer />
     </div>

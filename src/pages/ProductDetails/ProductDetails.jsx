@@ -3,10 +3,15 @@ import { Heart } from "lucide-react";
 import { useState } from "react";
 import "./ProductDetails.css";
 
-function ProductDetails({ product, onAddToCart }) {
+function ProductDetails({
+  product,
+  onAddToCart,
+  wishlist = [],
+  onToggleWishlist,
+}) {
   const [selectedSize, setSelectedSize] = useState("");
   const [quantity, setQuantity] = useState(1);
-  const [isFavorite, setIsFavorite] = useState(false);
+  const isFavorite = wishlist.some((item) => item.id === product.id);
 
   const handleAddToCart = () => {
     if (!selectedSize) {
@@ -115,8 +120,10 @@ function ProductDetails({ product, onAddToCart }) {
             </button>
 
             <button
-              className={`wishlist-button ${isFavorite ? "active" : ""}`}
-              onClick={() => setIsFavorite(!isFavorite)}
+              className={`wishlist-button ${wishlist.some((item) => item.id === product.id) ? "active" : ""}`}
+              onClick={() => onToggleWishlist(product)}
+              aria-label="Toggle wishlist"
+              aria-pressed={isFavorite}
             >
               <Heart
                 fill={isFavorite ? "currentColor" : "none"}
