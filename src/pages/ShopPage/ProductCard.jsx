@@ -3,7 +3,7 @@ import { useState } from "react";
 import { Heart } from "lucide-react";
 import "./ProductCard.css";
 
-const ProductCard = ({ product, onAddToCart }) => {
+const ProductCard = ({ product, onAddToCart, onViewDetails }) => {
   const [isFavorite, setIsFavorite] = useState(false);
 
   if (!product) return null;
@@ -56,9 +56,21 @@ const ProductCard = ({ product, onAddToCart }) => {
 
         <button
           className="add-cart-btn"
-          onClick={() => onAddToCart?.(product)}
+          onClick={() =>
+            onAddToCart?.({
+              ...product,
+              selectedSize: product.size?.[0] ?? "One Size",
+              quantity: 1,
+            })
+          }
         >
           Add to Cart
+        </button>
+        <button
+          className="view-details-btn"
+          onClick={() => onViewDetails?.(product)}
+        >
+          Choose Size &amp; Quantity
         </button>
       </div>
     </div>

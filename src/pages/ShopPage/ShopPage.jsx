@@ -6,7 +6,7 @@ import FilterSideBar from "./FilterSideBar";
 import ProductCard from "./ProductCard";
 import products from "../../data/products";
 
-function ShopPage({ onAddToCart }) {
+function ShopPage({ onAddToCart, onViewDetails }) {
   const [filters, setFilters] = useState({
     category: [],
     price: "",
@@ -131,6 +131,7 @@ function ShopPage({ onAddToCart }) {
                   key={product.id}
                   product={product}
                   onAddToCart={onAddToCart}
+                  onViewDetails={onViewDetails}
                 />
               ))
             ) : (

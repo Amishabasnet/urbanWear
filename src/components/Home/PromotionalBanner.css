@@ -41,8 +41,22 @@
     font-weight: 800;
 }
 
-.banner-container h1, .banner-container h3{
+.banner-container h1{
     font-family: sans-serif;
+}
+
+.banner-shop-button {
+    padding: 12px 20px;
+    border: 0;
+    border-radius: 6px;
+    background: #dfcfa7;
+    color: #1c1c1c;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.banner-shop-button:hover {
+    background: #cbb98c;
 }
 
 .banner-container span{

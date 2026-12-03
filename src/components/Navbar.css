@@ -11,6 +11,7 @@
 
 .logo {
     margin: 0;
+    cursor: pointer;
 }
 
 .logo h1 {
@@ -40,4 +41,48 @@
 
 .nav-links a:hover {
     color: #5f4d36;
+}
+
+.nav-links button {
+  background: none;
+  border: none;
+  font: inherit;
+  cursor: pointer;
+  color: inherit;
+}
+
+@media (max-width: 768px) {
+    .navbar {
+        flex-wrap: wrap;
+        gap: 12px;
+        padding: 10px 20px;
+    }
+
+    .logo h1 {
+        font-size: 24px;
+    }
+
+    .nav-links {
+        flex: 1 1 100%;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px 20px;
+    }
+
+    .nav-links button {
+        font-size: 13px;
+        white-space: nowrap;
+    }
+}
+
+@media (max-width: 550px) {
+    .navbar {
+        flex-direction: column;
+        padding: 15px;
+    }
+
+    .nav-links {
+        flex: none;
+        gap: 10px 16px;
+    }
 }

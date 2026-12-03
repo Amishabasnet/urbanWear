@@ -1,10 +1,10 @@
 import "./Category.css";
 
-import menImage from "../assets/men.jpeg";
-import womenImage from "../assets/women.jpeg";
-import accessoriesImage from "../assets/accessories.jpeg";
+import menImage from "../../assets/men.jpeg";
+import womenImage from "../../assets/women.jpeg";
+import accessoriesImage from "../../assets/accessories.jpeg";
 
-function Category() {
+function Category({ onNavigate }) {
     const categories = [
         {
             id: 1,
@@ -37,7 +37,12 @@ function Category() {
 
                         <div className="category-content">
                             <h3>{category.name}</h3>
-                            <button>Explore Collection</button>
+                            <button
+                                type="button"
+                                onClick={() => onNavigate("shop")}
+                            >
+                                Explore Collection
+                            </button>
                         </div>
                     </div>
                 ))}

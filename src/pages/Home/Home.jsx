@@ -1,7 +1,12 @@
 import "./Home.css";
 import heroImage from "../../assets/hero.jpg";
+import Category from "../../components/Home/Category";
+import FeaturedCollection from "../../components/Home/FeaturedCollection";
+import PromotionalBanner from "../../components/Home/PromotionalBanner";
+import WhyChooseUs from "../../components/Home/WhyChooseUs";
+import Newsletter from "../../components/Home/Newsletter";
 
-function Home() {
+function Home({ onNavigate }) {
     return (
         <div className="home" id="home">
 
@@ -28,12 +33,21 @@ function Home() {
                         your wardrobe with style.
                     </p>
 
-                    <a href="#shops" className="shop-button">
+                    <button
+                        type="button"
+                        className="shop-button"
+                        onClick={() => onNavigate("shop")}
+                    >
                         Shop Now →
-                    </a>
+                    </button>
                 </div>
             </section>
 
+            <Category onNavigate={onNavigate} />
+            <FeaturedCollection />
+            <PromotionalBanner onNavigate={onNavigate} />
+            <WhyChooseUs />
+            <Newsletter />
         </div>
     );
 }

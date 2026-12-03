@@ -1,0 +1,148 @@
+.product-details-page {
+    padding: 35px 5%;
+    color: #111;
+}
+
+.product-details-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 55px;
+}
+
+.product gallery img{
+    width: 100%;
+    max-width: 650px;
+    object-fit: cover;
+}
+
+.product-category {
+    font-size: 12px;
+    color: #777;
+    letter-spacing: 1px;
+}
+
+.product-info{
+    margin-top: 40px;
+}
+
+.product-info h1 {
+    font-size: 32px;
+    margin: 12px 0;
+    color: #612727;
+}
+
+.detail-price {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 20px;
+    font-size: 20px;
+    font-weight: 600;
+}
+
+.detail-price del {
+    color: #999;
+    font-size: 16px;
+}
+
+.discount {
+    color: #d33;
+    font-size: 14px;
+}
+
+.product-description {
+    color: #666;
+    line-height: 1.8;
+    margin-bottom: 30px;
+}
+
+.size-selection h3, .quantity-selection h3{
+    font-size: 16px;
+    margin-bottom: 12px;
+}
+
+.size-options {
+    display: flex;
+    gap: 12px;
+}
+
+.size-options button {
+    width: 45px;
+    height: 42px;
+    border: 1px solid #ddd;
+    background: white;
+    cursor: pointer;
+}
+
+.size-options button.selected {
+    background: #111;
+    color: white;
+    border-color: #111;
+}
+
+.quantity-selection{
+    margin-top: 20px;
+}
+
+.quantity-control {
+    display: flex;
+    align-items: center;
+    border: 1px solid #ddd;
+    width: fit-content;
+}
+
+.quantity-control button {
+    padding: 10px 15px;
+    border: none;
+    background-color: white;
+    cursor: pointer;
+}
+
+.quantity-control span {
+  padding: 0 12px;
+}
+
+.product-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 30px;
+}
+
+.detail-add-cart {
+  flex: 1;
+  padding: 15px;
+  background: #111;
+  color: white;
+  border: none;
+  cursor: pointer;
+}
+
+.detail-add-cart:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.wishlist-button {
+  width: 55px;
+  background: white;
+  border: 1px solid #ddd;
+  font-size: 25px;
+  cursor: pointer;
+}
+
+.shipping-info {
+  margin-top: 20px;
+  color: #777;
+  font-size: 13px;
+}
+
+@media (max-width: 768px) {
+  .product-details-container {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .product-info h1 {
+    font-size: 25px;
+  }
+}
