@@ -1,12 +1,16 @@
 
-import { useState } from "react";
 import { Heart } from "lucide-react";
 import "./ProductCard.css";
 
-const ProductCard = ({ product, onAddToCart }) => {
-  const [isFavorite, setIsFavorite] = useState(false);
-
+const ProductCard = ({
+  product,
+  onAddToCart,
+  onViewDetails,
+  wishlist = [],
+  onToggleWishlist,
+}) => {
   if (!product) return null;
+  const isFavorite = wishlist.some((item) => item.id === product.id);
 
   return (
     <div className="product-card">
@@ -25,8 +29,9 @@ const ProductCard = ({ product, onAddToCart }) => {
 
         <button
           className={`wishlist-btn ${isFavorite ? "active" : ""}`}
-          onClick={() => setIsFavorite(!isFavorite)}
+          onClick={() => onToggleWishlist?.(product)}
           aria-label="Toggle wishlist"
+          aria-pressed={isFavorite}
         >
           <Heart
             size={20}
@@ -56,9 +61,21 @@ const ProductCard = ({ product, onAddToCart }) => {
 
         <button
           className="add-cart-btn"
-          onClick={() => onAddToCart?.(product)}
+          onClick={() =>
+            onAddToCart?.({
+              ...product,
+              selectedSize: product.size?.[0] ?? "One Size",
+              quantity: 1,
+            })
+          }
         >
           Add to Cart
+        </button>
+        <button
+          className="view-details-btn"
+          onClick={() => onViewDetails?.(product)}
+        >
+          Choose Size &amp; Quantity
         </button>
       </div>
     </div>

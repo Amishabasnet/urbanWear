@@ -1,7 +1,7 @@
 
-import menImage from "../assets/men.jpeg";
-import womenImage from "../assets/women.jpeg";
-import accessoriesImage from "../assets/accessories.jpeg";
+import menImage from "../../assets/men.jpeg";
+import womenImage from "../../assets/women.jpeg";
+import accessoriesImage from "../../assets/accessories.jpeg";
 import "./FeaturedCollection.css"
 
 function FeaturedCollection(){
